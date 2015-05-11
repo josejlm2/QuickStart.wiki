@@ -89,7 +89,7 @@ OR
 3. [Create your App at Heroku and then clone it locally](https://devcenter.heroku.com/articles/git-clone-heroku-app)   
 ```
 # Add to an existing heroku app
-$ heroku git:clone -a app-name
+$ heroku git:remote -a app-name
 ```
 
 ###[Get your Ruby on Rails App Going(Locally)](https://devcenter.heroku.com/articles/getting-started-with-rails4#local-workstation-setup)    
@@ -104,27 +104,73 @@ $ rails new myapp --database=postgresql
 $ cd myapp
 
 # Run the bundle
-bundle install
+$ bundle install
 
 #Run any migrations
-rake db:migrate
+$ rake db:migrate
 
 #Run server
-rails server
+$ rails s
 
-# run migrations
-$ heroku run rake db:migrate --app app-name
+#Open your Browser
+Got to http://localhost:3000/
+
+[WARNING]: If you get an error, double check that your pg local database name matches what is in config/application.yml 
 ```  
 
-7.Download Master
+###[Get your Ruby on Rails App Going(On Heroku)](https://devcenter.heroku.com/articles/getting-started-with-rails4#local-workstation-setup)
+
+1. To enable Heroku's integration gem, add the following line to your Gemfile    
+`gem 'rails_12factor', group: :production`
+
+2. Rails 4 No longer creates a welcome page. Create a controller
+`$ rails generate controller welcome`    
+3. Create a simple index page in `app/views/welcome/index.html.erb`
+```
+<h2>Hello World</h2>
+<p>
+  The time is now: <%= Time.now %>
+</p>
+```
+4. Add a root to your app in the `config/routes.rb`    
+` root 'welcome#index'`   
+5. Set up for deployment
+```
+#Rerun bundle install
+$ bundle install
+
+#Rerun migrations
+$ rake db:migration
+
+# add all into the git repo
+$ git add --all
+
+# make your first commit
+$ git commit -m 'initial commit'
+
+# push your app to git 
+$ git push
+
+# push your app to heroku
+$ git push heroku master
+
+# run migrations
+$ heroku run rake db:migrate 
+
+#verify everything went well
+$ heroku open
+```
+
+###Create a Develop Branch
 ```
 git checkout master
 git checkout develop
-git flow init -d
+
 ```
 
-8.[Create a new feature branch](https://github.com/nvie/gitflow/wiki/Command-Line-Arguments)
+###[If you are going to use GitFlow](https://github.com/nvie/gitflow/wiki/Command-Line-Arguments)
 ```
+git flow init -d
 git flow feature start[-F]<name>[<base>]
 git flow feature finish[-Fkr]
 ```   
